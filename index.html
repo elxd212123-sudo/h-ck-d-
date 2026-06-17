@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch Dogs Hack</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:Courier New, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.contenedor{
+    text-align:center;
+}
+
+h1{
+    font-size:45px;
+}
+
+#timer{
+    font-size:60px;
+    margin:20px;
+}
+
+input{
+    background:black;
+    color:#00ff00;
+    border:2px solid #00ff00;
+    padding:10px;
+    font-size:20px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:black;
+    color:#00ff00;
+    border:2px solid #00ff00;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:#00ff00;
+    color:black;
+}
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1 id="titulo">HAS SIDO HACKEADO</h1>
+
+<p id="mensaje">Encuéntrame en 5 minutos.</p>
+
+<div id="timer">05:00</div>
+
+<input id="codigo" type="password" placeholder="Código">
+
+<br>
+
+<button onclick="desbloquear()">Desbloquear</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+let tiempo=300;
+let desbloqueado=false;
+
+function actualizar(){
+
+if(desbloqueado)return;
+
+let minutos=Math.floor(tiempo/60);
+let segundos=tiempo%60;
+
+document.getElementById("timer").innerHTML=
+String(minutos).padStart(2,"0")+":"+
+String(segundos).padStart(2,"0");
+
+if(tiempo>0){
+tiempo--;
+setTimeout(actualizar,1000);
+}else{
+document.getElementById("titulo").innerHTML="PERDISTE";
+document.getElementById("mensaje").innerHTML="Intenta tener mejor ojo la próxima vez.";
+document.getElementById("timer").innerHTML="";
+}
+
+}
+
+function desbloquear(){
+
+let clave=document.getElementById("codigo").value;
+
+if(clave==="AIDEN01"){
+
+desbloqueado=true;
+
+document.getElementById("titulo").innerHTML="ACCESO RESTAURADO";
+document.getElementById("mensaje").innerHTML="¡Tienes buen ojo!";
+document.getElementById("timer").innerHTML="PAUSADO";
+document.getElementById("resultado").innerHTML="Sistema desbloqueado.";
+
+}else{
+
+document.getElementById("resultado").innerHTML="Código incorrecto.";
+
+}
+
+}
+
+actualizar();
+
+</script>
+
+</body>
+  </html>
